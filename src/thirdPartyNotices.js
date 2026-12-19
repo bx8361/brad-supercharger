@@ -41,7 +41,7 @@ export const referencedProjects = [
     name: 'ArtCraft (WordCraft, GridCraft, PhotoCraft, FilmCraft, DeckCraft)',
     license: 'MIT OR Apache-2.0',
     url: 'https://getartcraft.com/apps',
-    note: 'WordCraft 0.21.0, GridCraft 0.20.0, PhotoCraft 0.24.6, FilmCraft 0.21.1, and DeckCraft 0.20.0 unpacked from third-party/ into public/crafts/ by scripts/vendor-crafts.js. WordCraft and PhotoCraft also load Noto Sans CJK SC Regular (OFL-1.1, Sans2.004) for Chinese text.',
+    note: 'WordCraft 0.19.1, GridCraft 0.20.0, PhotoCraft 0.24.6, FilmCraft 0.21.1, and DeckCraft 0.20.0 unpacked from third-party/ into public/crafts/ by scripts/vendor-crafts.js. WordCraft and PhotoCraft also load Noto Sans CJK SC Regular (OFL-1.1, Sans2.004) for Chinese text.',
   },
   {
     name: 'SQLite',

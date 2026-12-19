@@ -12,7 +12,8 @@ const cjkFontName = 'NotoSansCJKsc-Regular.otf'
 
 // ponytail: unpack third-party/*.zip as-is. Re-run when the version marker changes.
 const apps = [
-  ['wordcraft', 'wordcraft-web-0.21.0.zip', '0.21.0'],
+  // WordCraft 0.21.0 leaves the web font picker stuck on “Loading fonts…”.
+  ['wordcraft', 'wordcraft-web-0.19.1.zip', '0.19.1'],
   ['gridcraft', 'gridcraft-web-0.20.0.zip', '0.20.0'],
   ['photocraft', 'photocraft-web-0.24.6.zip', '0.24.6'],
   ['filmcraft', 'filmcraft-web-0.21.1.zip', '0.21.1'],
