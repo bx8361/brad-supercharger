@@ -12,11 +12,11 @@ const cjkFontName = 'NotoSansCJKsc-Regular.otf'
 
 // ponytail: unpack third-party/*.zip as-is. Re-run when the version marker changes.
 const apps = [
-  ['wordcraft', 'wordcraft-web-0.16.0.zip', '0.16.0'],
-  ['gridcraft', 'gridcraft-web-0.17.0.zip', '0.17.0'],
-  ['photocraft', 'photocraft-web-0.21.0.zip', '0.21.0'],
-  ['filmcraft', 'filmcraft-web-0.18.0.zip', '0.18.0'],
-  ['deckcraft', 'deckcraft-web-0.16.0.zip', '0.16.0'],
+  ['wordcraft', 'wordcraft-web-0.21.0.zip', '0.21.0'],
+  ['gridcraft', 'gridcraft-web-0.20.0.zip', '0.20.0'],
+  ['photocraft', 'photocraft-web-0.24.6.zip', '0.24.6'],
+  ['filmcraft', 'filmcraft-web-0.21.1.zip', '0.21.1'],
+  ['deckcraft', 'deckcraft-web-0.20.0.zip', '0.20.0'],
 ]
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -97,9 +97,9 @@ try{await seedWordcraftCjk()}catch(e){console.warn(e)}
     html = html.replace('const wasm = await init(', `${seed}const wasm = await init(`)
   }
   if (id === 'photocraft') {
-    // ponytail: photocraft-web 0.21.0 app/photocraft-web.js imports ./snippets/..., but the zip only ships snippets/ at the root (404 hangs loading).
+    // PhotoCraft resolves snippet imports from app/, but the ZIP ships snippets/ at the root.
     if (existsSync(join(dest, 'app'))) await cp(join(dest, 'snippets'), join(dest, 'app', 'snippets'), { recursive: true })
-    // ponytail: photocraft-web 0.15.1 fetches fonts/manifest.txt. Grid, Film, and Deck web builds have no host-font hook.
+    // PhotoCraft loads extra fonts from fonts/manifest.txt.
     const fonts = join(dest, 'fonts')
     await mkdir(fonts, { recursive: true })
     await ensureCjkFont(fonts)
