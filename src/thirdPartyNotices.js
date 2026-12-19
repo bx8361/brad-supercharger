@@ -67,6 +67,12 @@ export const referencedProjects = [
     url: 'https://github.com/jupyterlite/jupyterlite',
     note: 'JupyterLab in the browser (0.8.6) built into public/jupyterlite/ via scripts/vendor-jupyterlite.js, with the Pyodide kernel (MPL-2.0).',
   },
+  {
+    name: 'ZXing-C++',
+    license: 'Apache-2.0',
+    url: 'https://github.com/zxing-cpp/zxing-cpp/blob/master/LICENSE',
+    note: 'QR image decoding through the zxing-wasm reader.',
+  },
 ]
 
 export const npmPackages = [
@@ -81,7 +87,6 @@ export const npmPackages = [
   { name: 'diff', license: 'BSD-3-Clause', url: 'https://www.npmjs.com/package/diff' },
   { name: 'dompurify', license: 'MPL-2.0 OR Apache-2.0', url: 'https://www.npmjs.com/package/dompurify' },
   { name: 'jsonpath-plus', license: 'MIT', url: 'https://www.npmjs.com/package/jsonpath-plus' },
-  { name: 'jsqr', license: 'Apache-2.0', url: 'https://www.npmjs.com/package/jsqr' },
   { name: 'nerdamer-prime', license: 'MIT', url: 'https://www.npmjs.com/package/nerdamer-prime' },
   { name: 'algebrite', license: 'MIT', url: 'https://www.npmjs.com/package/algebrite' },
   { name: 'katex', license: 'MIT', url: 'https://www.npmjs.com/package/katex' },
@@ -98,4 +103,5 @@ export const npmPackages = [
   { name: 'sql-formatter', license: 'MIT', url: 'https://www.npmjs.com/package/sql-formatter' },
   { name: 'xmllint-wasm', license: 'MIT', url: 'https://www.npmjs.com/package/xmllint-wasm' },
   { name: 'yaml', license: 'ISC', url: 'https://www.npmjs.com/package/yaml' },
+  { name: 'zxing-wasm', license: 'MIT', url: 'https://www.npmjs.com/package/zxing-wasm' },
 ]

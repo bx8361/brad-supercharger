@@ -5,7 +5,6 @@ import DOMPurify from 'dompurify'
 import { parse as parseYAML, stringify as stringifyYAML } from 'yaml'
 import { CaseSensitive, Check, ClipboardPaste, Clock3, Copy, Eraser, Download, ExternalLink, FileUp, Fingerprint, GripHorizontal, GripVertical, KeyRound, LockKeyhole, Maximize2, Minimize2, Pause, Play, RefreshCw, Regex, Replace, Save, Search, Sparkles, Trash2, WholeWord, X } from 'lucide-react'
 import QRCode from 'qrcode'
-import jsQR from 'jsqr'
 import UnitConverter from './UnitConverter.jsx'
 import { initialSamples, jsxGraphExamples, mermaidExamples } from './catalog.js'
 import { getLocale, t } from './i18n.js'
@@ -1193,18 +1192,6 @@ function CertificateTool({ data, setData }) {
   return <div className="tool-content"><div className="inline-controls"><PasteTextButton onPaste={text => set(setData, 'input', text)} /><span className="muted-tip">{t("PEM X.509 public certificates only · no PFX passwords")}</span><Sample onClick={() => set(setData, 'input', initialSamples.certificate)} /></div><Split><Editor label="Certificate PEM" value={input} onChange={v => set(setData, 'input', v)} rows={14} /><Output label="Decoded details" value={translateCertificateOutput(output)} error={!!error} placeholder={error || 'Paste a PEM certificate.'} rows={14} /></Split>{error && <p className="error-note">{t(error)}</p>}</div>
 }
 
-async function readQrText(file) {
-  const bitmap = await createImageBitmap(file)
-  const canvas = document.createElement('canvas')
-  canvas.width = bitmap.width
-  canvas.height = bitmap.height
-  const ctx = canvas.getContext('2d')
-  ctx.drawImage(bitmap, 0, 0)
-  bitmap.close?.()
-  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height)
-  return jsQR(imageData.data, canvas.width, canvas.height)?.data ?? ''
-}
-
 function QRCodeTool({ data, setData }) {
   const text = textValue(data, 'text', initialSamples.qrcode), mode = textValue(data, 'mode', 'encode'), decoded = textValue(data, 'decoded', '')
   const [imageUrl, setImageUrl] = useState(''), [error, setError] = useState('')
@@ -1217,6 +1204,7 @@ function QRCodeTool({ data, setData }) {
   }, [text, mode])
   async function applyQrFile(file) {
     setError('')
+    const { readQrText } = await import('./qrReadOps.js')
     const value = await readQrText(file)
     setData({ mode: 'decode', decoded: value })
     if (!value) setError('No QR code found in that image.')
